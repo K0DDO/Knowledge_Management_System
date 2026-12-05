@@ -1,0 +1,16 @@
+services:
+  kb:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/kb.db
+    volumes:
+      - kb_data:/data
+      - ./import_inbox:/app/import_inbox
+    restart: unless-stopped
+
+volumes:
+  kb_data:

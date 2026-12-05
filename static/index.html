@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>База знаний команды</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Team Knowledge Base</p>
+        <h1>Система знаний команды</h1>
+        <p class="subtitle">Поиск по внутренним материалам с цитатами и честной проверкой</p>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="documents" type="button">Документы</button>
+      <button class="tab" data-tab="ask" type="button">Вопросы</button>
+      <button class="tab" data-tab="history" type="button">История</button>
+    </nav>
+
+    <main>
+      <section id="tab-documents" class="panel active">
+        <div class="grid two">
+          <div class="block">
+            <h2>Добавить документ</h2>
+            <form id="doc-form">
+              <label>
+                Заголовок
+                <input id="doc-title" type="text" maxlength="200" required placeholder="Например: Правила работы команды" />
+              </label>
+              <label>
+                Текст
+                <textarea id="doc-text" rows="12" required placeholder="Вставьте текст документа…"></textarea>
+              </label>
+              <button type="submit" class="btn primary">Сохранить</button>
+              <p id="doc-form-status" class="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="block">
+            <div class="block-head">
+              <h2>Список документов</h2>
+              <div class="actions">
+                <a class="btn ghost" href="/kb/export/documents?fmt=json">Экспорт JSON</a>
+                <a class="btn ghost" href="/kb/export/documents?fmt=csv">Экспорт CSV</a>
+                <button type="button" class="btn ghost" id="refresh-docs">Обновить</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Created</th>
+                    <th>ID</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="docs-tbody">
+                  <tr><td colspan="4" class="muted">Загрузка…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-ask" class="panel">
+        <div class="block">
+          <h2>Задать вопрос</h2>
+          <form id="ask-form" class="ask-form">
+            <label>
+              Вопрос
+              <textarea id="ask-question" rows="4" required placeholder="Как у нас принято отвечать клиенту при задержке?"></textarea>
+            </label>
+            <button type="submit" class="btn primary">Спросить</button>
+          </form>
+          <div id="ask-result" class="ask-result hidden">
+            <div class="result-head">
+              <h3>Ответ</h3>
+              <span id="ask-badge" class="badge"></span>
+            </div>
+            <p id="ask-answer" class="answer-text"></p>
+            <h4>Источники</h4>
+            <ul id="ask-sources" class="sources"></ul>
+          </div>
+          <p id="ask-status" class="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="tab-history" class="panel">
+        <div class="block">
+          <div class="block-head">
+            <h2>История вопросов</h2>
+            <div class="actions">
+              <label class="inline-check">
+                <input type="checkbox" id="filter-review" />
+                Только «требует проверки»
+              </label>
+              <a class="btn ghost" id="export-qa-json" href="/kb/export/qa?fmt=json&limit=100">Экспорт JSON</a>
+              <a class="btn ghost" id="export-qa-csv" href="/kb/export/qa?fmt=csv&limit=100">Экспорт CSV</a>
+              <a class="btn ghost" href="/kb/export/audit?fmt=json&limit=100">Аудит JSON</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Created</th>
+                  <th>Question</th>
+                  <th>Review</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr><td colspan="4" class="muted">Загрузка…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="doc-dialog">
+    <form method="dialog" class="dialog-body">
+      <h3 id="doc-dialog-title">Документ</h3>
+      <p class="mono" id="doc-dialog-id"></p>
+      <pre id="doc-dialog-text"></pre>
+      <button class="btn" value="close">Закрыть</button>
+    </form>
+  </dialog>
+
+  <dialog id="qa-dialog">
+    <form method="dialog" class="dialog-body">
+      <h3>Карточка вопроса</h3>
+      <p><strong>Вопрос:</strong> <span id="qa-dialog-question"></span></p>
+      <p><strong>Ответ:</strong></p>
+      <p id="qa-dialog-answer" class="answer-text"></p>
+      <p><strong>Требует проверки:</strong> <span id="qa-dialog-review"></span></p>
+      <p><strong>Причина:</strong> <span id="qa-dialog-error" class="mono"></span></p>
+      <h4>Источники</h4>
+      <ul id="qa-dialog-sources" class="sources"></ul>
+      <button class="btn" value="close">Закрыть</button>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
