@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>База знаний команды</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -50,13 +51,13 @@
               </div>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="docs-table">
                 <thead>
                   <tr>
-                    <th>Title</th>
-                    <th>Created</th>
-                    <th>ID</th>
-                    <th></th>
+                    <th class="col-title">Название</th>
+                    <th class="col-date">Дата</th>
+                    <th class="col-id">ID</th>
+                    <th class="col-action"></th>
                   </tr>
                 </thead>
                 <tbody id="docs-tbody">
@@ -93,26 +94,26 @@
 
       <section id="tab-history" class="panel">
         <div class="block">
-          <div class="block-head">
+          <div class="block-head history-head">
             <h2>История вопросов</h2>
+            <label class="filter-chip" for="filter-review">
+              <input type="checkbox" id="filter-review" />
+              <span>Только «требует проверки»</span>
+            </label>
             <div class="actions">
-              <label class="inline-check">
-                <input type="checkbox" id="filter-review" />
-                Только «требует проверки»
-              </label>
               <a class="btn ghost" id="export-qa-json" href="/kb/export/qa?fmt=json&limit=100">Экспорт JSON</a>
               <a class="btn ghost" id="export-qa-csv" href="/kb/export/qa?fmt=csv&limit=100">Экспорт CSV</a>
               <a class="btn ghost" href="/kb/export/audit?fmt=json&limit=100">Аудит JSON</a>
             </div>
           </div>
           <div class="table-wrap">
-            <table>
+            <table class="history-table">
               <thead>
                 <tr>
-                  <th>Created</th>
-                  <th>Question</th>
-                  <th>Review</th>
-                  <th></th>
+                  <th class="col-date">Дата</th>
+                  <th class="col-title">Вопрос</th>
+                  <th class="col-review">Проверка</th>
+                  <th class="col-action"></th>
                 </tr>
               </thead>
               <tbody id="history-tbody">
@@ -127,24 +128,32 @@
 
   <dialog id="doc-dialog">
     <form method="dialog" class="dialog-body">
-      <h3 id="doc-dialog-title">Документ</h3>
-      <p class="mono" id="doc-dialog-id"></p>
-      <pre id="doc-dialog-text"></pre>
-      <button class="btn" value="close">Закрыть</button>
+      <div class="dialog-content">
+        <h3 id="doc-dialog-title">Документ</h3>
+        <p class="mono" id="doc-dialog-id"></p>
+        <pre id="doc-dialog-text"></pre>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="close">Закрыть</button>
+      </div>
     </form>
   </dialog>
 
   <dialog id="qa-dialog">
     <form method="dialog" class="dialog-body">
-      <h3>Карточка вопроса</h3>
-      <p><strong>Вопрос:</strong> <span id="qa-dialog-question"></span></p>
-      <p><strong>Ответ:</strong></p>
-      <p id="qa-dialog-answer" class="answer-text"></p>
-      <p><strong>Требует проверки:</strong> <span id="qa-dialog-review"></span></p>
-      <p><strong>Причина:</strong> <span id="qa-dialog-error" class="mono"></span></p>
-      <h4>Источники</h4>
-      <ul id="qa-dialog-sources" class="sources"></ul>
-      <button class="btn" value="close">Закрыть</button>
+      <div class="dialog-content">
+        <h3>Карточка вопроса</h3>
+        <p><strong>Вопрос:</strong> <span id="qa-dialog-question"></span></p>
+        <p><strong>Ответ:</strong></p>
+        <p id="qa-dialog-answer" class="answer-text"></p>
+        <p><strong>Требует проверки:</strong> <span id="qa-dialog-review"></span></p>
+        <p><strong>Причина:</strong> <span id="qa-dialog-error" class="mono"></span></p>
+        <h4>Источники</h4>
+        <ul id="qa-dialog-sources" class="sources"></ul>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="close">Закрыть</button>
+      </div>
     </form>
   </dialog>
   <script src="/static/app.js"></script>

@@ -1,6 +1,10 @@
 # Система знаний команды (FastAPI + OpenRouter RAG)
 
+Репозиторий: https://github.com/K0DDO/Knowledge_Management_System
+
 Внутренняя база знаний: документы → векторный поиск фрагментов → связный ответ **только** по найденным фрагментам с цитатами-источниками. Если подходящих фрагментов нет или уверенность низкая — честное «данных недостаточно», `needs_review=true` и причина в истории и аудите.
+
+Отчёт: [`REPORT.md`](REPORT.md) · Скриншоты и схема: [`screenshots/`](screenshots/)
 
 ## Как это работает
 
@@ -72,25 +76,69 @@ docker compose up --build
 
 ## Загрузка документов
 
-- веб-панель → «Документы» → форма;
-- `POST /kb/documents`;
-- тестовый набор: `python scripts/seed_kb.py`;
-- **архивы Markdown**: положите `.zip` / `.tar.gz` / `.tgz` / `.tar` (любая вложенность папок) или папку с `.md` в `import_inbox/` и запустите
+Способы:
+
+1. веб-панель → вкладка «Документы» → форма;
+2. API: `POST /kb/documents`;
+3. тестовый набор: `python scripts/seed_kb.py`;
+4. массовый импорт Markdown (см. ниже).
+
+### Импорт Markdown-файлов и архивов
+
+Папка приёма: `import_inbox/`.
+
+1. Положите туда:
+   - архив `.zip` / `.tar` / `.tar.gz` / `.tgz` (вложенные папки допустимы), или
+   - папку / отдельные `.md` файлы.
+2. Запустите:
 
 ```bash
 python scripts/import_inbox.py
 python scripts/import_inbox.py --concurrency 12
+python scripts/import_inbox.py --force
 ```
 
-Архивы распаковываются в `import_inbox/_extracted/`, сами архивы переносятся в `import_inbox/_done/`. `title` = имя файла без расширения. Документы с уже существующим title пропускаются (`--force`, чтобы загрузить повторно). Работающий сервер подхватывает новые фрагменты автоматически.
+Что делает скрипт:
 
-Обслуживание базы:
+- распаковывает архивы в `import_inbox/_extracted/`;
+- переносит сами архивы в `import_inbox/_done/`;
+- рекурсивно находит все `.md`;
+- `title` = **имя файла без расширения** (заголовки из markdown не используются);
+- режет текст на snippets, считает embeddings и пишет всё в **одну** базу `data/kb.db`.
+
+Нужен `OPENROUTER_API_KEY` в `.env`. Документы с уже существующим `title` пропускаются; `--force` загружает повторно. Работающий сервер подхватывает новые фрагменты автоматически.
+
+Импорт из произвольного пути:
 
 ```bash
-python scripts/reindex_kb.py          # пересобрать snippets и векторы для всех документов
-python scripts/reset_kb.py --yes      # удалить базу полностью (остановите сервер)
+python scripts/import_md.py path\to\folder
+python scripts/import_md.py path\to\file.md
+```
+
+### Удаление базы знаний
+
+Перед сбросом **остановите сервер** (иначе файл `data/kb.db` может быть занят).
+
+```bash
+# полностью удалить текущую базу (documents, snippets, qa_runs, audit_runs)
+python scripts/reset_kb.py --yes
+
+# удалить и сразу создать пустую схему таблиц
 python scripts/reset_kb.py --yes --recreate
 ```
+
+После удаления загрузите документы заново (`seed_kb` / `import_inbox` / форма в UI).
+
+### Переиндексация (без удаления документов)
+
+Если сменили embedding-модель, `EMBED_DIMENSIONS` или настройки нарезки:
+
+```bash
+python scripts/reindex_kb.py
+python scripts/reindex_kb.py --concurrency 12
+```
+
+Тексты документов сохраняются; пересобираются только `snippets` и векторы.
 
 ## API
 
@@ -144,6 +192,29 @@ python -m pytest tests -q          # офлайн-тесты инвариант�
 ```
 
 `run_acceptance.py` проверяет все критерии приёмки: документы видны в витрине, 7 вопросов дают ответ с источниками, 3 — `needs_review=true` и «данных недостаточно», `qa_runs`/`audit_runs` содержат запросы и причины, `/ai/answer_with_sources` возвращает строгий JSON.
+
+### Где база и как посмотреть аудит
+
+- Локально: `data/kb.db` (файл в git не входит, создаётся при запуске).
+- Docker: volume `kb_data`, путь внутри контейнера `/data/kb.db`.
+- История вопросов: вкладка «История» или `GET /kb/qa`.
+- Аудит: `GET /audit/runs`, кнопка «Аудит JSON» или `GET /kb/export/audit?fmt=json`.
+
+### Как воспроизвести ручную проверку
+
+Вопрос, которого нет в базе, например:
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/kb/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Как настроить VPN для удалённого доступа из другой страны?"}'
+```
+
+Ожидаемо: `needs_review=true`, ответ «данных недостаточно», причина в `qa_runs.error` и в карточке истории. То же покрывают 3 вопроса с `expected_needs_review=true` в `tests_data/kb_questions.jsonl` и скрипт `python scripts/run_acceptance.py`.
+
+## Доказательства (скриншоты)
+
+Папка [`screenshots/`](screenshots/): витрина, создание/открытие документа, успешный ответ с источниками, needs_review, история с причиной, фильтр, экспорт JSON, аудит, схема архитектуры.
 
 | № | Вопрос | expected_needs_review | Почему | Документ-опора |
 |---|---|---|---|---|

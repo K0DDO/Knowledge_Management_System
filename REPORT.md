@@ -3,6 +3,8 @@
 ## Название выбранного проекта
 Система знаний команды (поиск по своим данным + память) — Knowledge Management System.
 
+Репозиторий: https://github.com/K0DDO/Knowledge_Management_System
+
 ## Ценность (для кого и зачем)
 Для новичка, оператора поддержки и тимлида: быстро получать ответы по внутренним материалам с цитатами-источниками, не додумывая факты. Экономит время на онбординг и повторные вопросы, держит единую точку правды и аудит.
 
@@ -99,7 +101,11 @@
 https://github.com/K0DDO/Knowledge_Management_System/blob/main/README.md
 
 ## Демонстрация (ссылка на видео)
-_TODO: вставить ссылку на демо 2–4 мин и защиту 5–7 мин_
+- Демо продукта (2–4 мин): прикреплено к уроку
+- Защита (5–7 мин): прикреплена к уроку
+- Репозиторий: https://github.com/K0DDO/Knowledge_Management_System
+- Скриншоты доказательств: https://github.com/K0DDO/Knowledge_Management_System/tree/main/screenshots
+- Схема архитектуры: https://github.com/K0DDO/Knowledge_Management_System/blob/main/screenshots/architecture.svg
 
 ## Сложности и как решал(а)
 - Медленный поиск на большой базе и «мета-ответы» вместо конспекта → переиндексация (1024 dim, numpy index), новый chunking и промпт.

@@ -19,9 +19,13 @@
 
 * { box-sizing: border-box; }
 
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: var(--font);
   color: var(--ink);
   background:
@@ -32,13 +36,21 @@ body {
 
 .page {
   width: min(1100px, calc(100% - 2rem));
+  height: 100%;
   margin: 0 auto;
-  padding: 2rem 0 3rem;
+  padding: 1.25rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header {
+  flex: 0 0 auto;
 }
 
 .header h1 {
-  margin: 0.2rem 0;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin: 0.15rem 0;
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
   letter-spacing: -0.03em;
 }
 
@@ -54,20 +66,22 @@ body {
 .subtitle {
   margin: 0;
   color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .tabs {
   display: flex;
   gap: 0.5rem;
-  margin: 1.5rem 0 1rem;
+  margin: 0.9rem 0 0.85rem;
   flex-wrap: wrap;
+  flex: 0 0 auto;
 }
 
 .tab {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  padding: 0.7rem 1rem;
+  padding: 0.65rem 0.95rem;
   border-radius: 999px;
   cursor: pointer;
   font: inherit;
@@ -79,21 +93,42 @@ body {
   border-color: var(--ink);
 }
 
-.panel { display: none; }
-.panel.active { display: block; }
+main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.panel.active {
+  display: flex;
+  flex-direction: column;
+}
 
 .grid.two {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: 1rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
 }
 
 .block {
   background: var(--card);
   border: 1px solid rgba(207, 216, 209, 0.9);
   border-radius: var(--radius);
-  padding: 1.2rem;
+  padding: 1.1rem;
   box-shadow: var(--shadow);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .block-head {
@@ -101,8 +136,9 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.7rem;
   flex-wrap: wrap;
+  flex: 0 0 auto;
 }
 
 .actions {
@@ -117,14 +153,41 @@ body {
 }
 
 .block h2 {
-  margin: 0 0 1rem;
-  font-size: 1.15rem;
+  margin: 0 0 0.85rem;
+  font-size: 1.1rem;
+  flex: 0 0 auto;
+}
+
+.block-head h2 {
+  margin: 0;
+}
+
+#doc-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#doc-form > label:nth-of-type(2) {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-bottom: 0.7rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#doc-form > label:nth-of-type(2) textarea {
+  flex: 1 1 auto;
+  min-height: 10rem;
+  height: 100%;
+  resize: none;
 }
 
 label {
   display: grid;
-  gap: 0.4rem;
-  margin-bottom: 0.9rem;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
   font-size: 0.92rem;
 }
 
@@ -132,7 +195,7 @@ input, textarea {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 0.75rem 0.85rem;
+  padding: 0.7rem 0.8rem;
   font: inherit;
   background: #fff;
   color: var(--ink);
@@ -145,9 +208,11 @@ textarea { resize: vertical; }
   background: #fff;
   color: var(--ink);
   border-radius: 999px;
-  padding: 0.65rem 1rem;
+  padding: 0.55rem 0.9rem;
   font: inherit;
   cursor: pointer;
+  flex: 0 0 auto;
+  width: fit-content;
 }
 
 .btn.primary {
@@ -165,36 +230,130 @@ textarea { resize: vertical; }
   cursor: wait;
 }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap {
+  overflow-x: hidden;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.table-wrap thead th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  table-layout: fixed;
 }
 
 th, td {
   text-align: left;
-  padding: 0.7rem 0.4rem;
+  padding: 0.55rem 0.5rem;
   border-bottom: 1px solid var(--line);
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 th { color: var(--muted); font-weight: 600; }
 
+.docs-table .col-title,
+.history-table .col-title {
+  width: auto;
+}
+
+.docs-table .col-date,
+.history-table .col-date {
+  width: 7.2rem;
+  white-space: nowrap;
+}
+
+.docs-table .col-id {
+  width: 5.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-table .col-review {
+  width: 4.8rem;
+  white-space: nowrap;
+}
+
+.docs-table .col-action,
+.history-table .col-action {
+  width: 6.2rem;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 0.65rem;
+  overflow: visible;
+}
+
+.docs-table .col-action .btn,
+.history-table .col-action .btn {
+  padding: 0.4rem 0.75rem;
+}
+
+.col-title {
+  width: auto;
+  max-width: 0; /* with table-layout:fixed forces title to take remaining space and ellipsis */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .muted { color: var(--muted); }
-.mono { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); word-break: break-all; }
+.mono {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.dialog-body .mono,
+#doc-dialog-id {
+  word-break: break-all;
+  white-space: normal;
+}
 
 .status {
-  min-height: 1.2rem;
+  min-height: 1.1rem;
   color: var(--muted);
   font-size: 0.9rem;
+  margin: 0.55rem 0 0;
+  flex: 0 0 auto;
+}
+
+#tab-ask > .block,
+#tab-history > .block {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ask-form {
+  flex: 0 0 auto;
 }
 
 .ask-result {
-  margin-top: 1.2rem;
-  padding-top: 1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--line);
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .ask-result.hidden { display: none; }
@@ -251,11 +410,38 @@ th { color: var(--muted); font-weight: 600; }
   font-size: 0.85rem;
 }
 
-.inline-check {
+.history-head {
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.filter-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin: 0;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.filter-chip input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--primary);
+}
+
+.filter-chip span {
+  display: inline;
+  white-space: nowrap;
 }
 
 dialog {
@@ -263,7 +449,9 @@ dialog {
   border-radius: 18px;
   padding: 0;
   width: min(720px, calc(100% - 2rem));
+  max-height: min(85vh, 900px);
   box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
 dialog::backdrop {
@@ -271,7 +459,41 @@ dialog::backdrop {
 }
 
 .dialog-body {
-  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  max-height: min(85vh, 900px);
+  overflow: hidden;
+}
+
+.dialog-content {
+  padding: 1.2rem 1.2rem 0.4rem;
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.dialog-content h3 {
+  margin: 0 0 0.85rem;
+}
+
+.dialog-content h4 {
+  margin: 1rem 0 0.55rem;
+}
+
+.dialog-content .sources {
+  margin-bottom: 0.4rem;
+}
+
+.dialog-actions {
+  flex: 0 0 auto;
+  padding: 0.9rem 1.2rem 1.15rem;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+.dialog-actions .btn {
+  margin: 0;
 }
 
 .dialog-body pre {
@@ -279,13 +501,28 @@ dialog::backdrop {
   background: #f7f3ea;
   border-radius: 12px;
   padding: 0.9rem;
-  max-height: 50vh;
+  max-height: 45vh;
   overflow: auto;
   font-family: var(--mono);
   font-size: 0.85rem;
 }
 
 @media (max-width: 860px) {
-  .grid.two { grid-template-columns: 1fr; }
-  .page { width: min(100% - 1.2rem, 1100px); }
+  html, body { overflow: auto; height: auto; }
+  .page {
+    width: min(100% - 1.2rem, 1100px);
+    height: auto;
+    min-height: 100vh;
+  }
+  .grid.two {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .table-wrap {
+    max-height: 55vh;
+  }
+  #doc-form label:last-of-type textarea {
+    min-height: 12rem;
+    height: 12rem;
+  }
 }

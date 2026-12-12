@@ -48,6 +48,24 @@ function shortId(id) {
   return id ? `${id.slice(0, 8)}…` : "";
 }
 
+/** ISO → "12.12.26 17:59" in Moscow time */
+function formatDateMsk(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  const parts = new Intl.DateTimeFormat("ru-RU", {
+    timeZone: "Europe/Moscow",
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(date);
+  const get = (type) => parts.find((p) => p.type === type)?.value || "";
+  return `${get("day")}.${get("month")}.${get("year")} ${get("hour")}:${get("minute")}`;
+}
+
 const docTitles = new Map();
 
 async function refreshDocTitles() {
@@ -97,10 +115,10 @@ async function loadDocuments() {
       .map(
         (d) => `
       <tr>
-        <td>${escapeHtml(d.title)}</td>
-        <td>${escapeHtml(d.created_at)}</td>
-        <td class="mono" title="${escapeHtml(d.id)}">${escapeHtml(shortId(d.id))}</td>
-        <td><button type="button" class="btn ghost" data-open-doc="${escapeHtml(d.id)}">Открыть</button></td>
+        <td class="col-title" title="${escapeHtml(d.title)}">${escapeHtml(d.title)}</td>
+        <td class="col-date">${escapeHtml(formatDateMsk(d.created_at))}</td>
+        <td class="col-id mono" title="${escapeHtml(d.id)}">${escapeHtml(shortId(d.id))}</td>
+        <td class="col-action"><button type="button" class="btn ghost" data-open-doc="${escapeHtml(d.id)}">Открыть</button></td>
       </tr>`
       )
       .join("");
@@ -198,10 +216,10 @@ async function loadHistory() {
       .map(
         (r) => `
       <tr>
-        <td>${escapeHtml(r.created_at)}</td>
-        <td>${escapeHtml(r.question)}</td>
-        <td>${r.needs_review ? '<span class="badge warn">да</span>' : '<span class="badge ok">нет</span>'}</td>
-        <td><button type="button" class="btn ghost" data-open-qa="${escapeHtml(r.id)}">Открыть</button></td>
+        <td class="col-date">${escapeHtml(formatDateMsk(r.created_at))}</td>
+        <td class="col-title" title="${escapeHtml(r.question)}">${escapeHtml(r.question)}</td>
+        <td class="col-review">${r.needs_review ? '<span class="badge warn">да</span>' : '<span class="badge ok">нет</span>'}</td>
+        <td class="col-action"><button type="button" class="btn ghost" data-open-qa="${escapeHtml(r.id)}">Открыть</button></td>
       </tr>`
       )
       .join("");

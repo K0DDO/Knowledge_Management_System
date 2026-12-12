@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="280" viewBox="0 0 1100 280" role="img" aria-label="Архитектура системы знаний команды">
+  <defs>
+    <style>
+      .box { fill: #fffdf8; stroke: #1f6f5b; stroke-width: 2; rx: 14; }
+      .box-alt { fill: #e7f0ea; stroke: #1f6f5b; stroke-width: 2; rx: 14; }
+      .title { font: 700 15px 'Segoe UI', sans-serif; fill: #1c2420; }
+      .sub { font: 12px 'Segoe UI', sans-serif; fill: #5d6b63; }
+      .arrow { stroke: #1c2420; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1c2420"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="280" fill="#f3efe6"/>
+  <text x="28" y="36" class="title">Архитектура: Система знаний команды</text>
+
+  <rect class="box" x="20" y="70" width="130" height="90"/>
+  <text x="40" y="108" class="title">Пользователь</text>
+  <text x="36" y="130" class="sub">новичок / ops</text>
+
+  <path class="arrow" d="M155 115 H190"/>
+
+  <rect class="box" x="195" y="70" width="140" height="90"/>
+  <text x="218" y="108" class="title">Веб-панель</text>
+  <text x="212" y="130" class="sub">Документы / Q&amp;A</text>
+
+  <path class="arrow" d="M340 115 H375"/>
+
+  <rect class="box-alt" x="380" y="70" width="140" height="90"/>
+  <text x="422" y="108" class="title">API</text>
+  <text x="402" y="130" class="sub">FastAPI /kb /ai</text>
+
+  <path class="arrow" d="M525 95 H560"/>
+  <path class="arrow" d="M525 135 H560"/>
+
+  <rect class="box" x="565" y="40" width="160" height="70"/>
+  <text x="600" y="72" class="title">SQLite</text>
+  <text x="578" y="94" class="sub">docs / snippets / audit</text>
+
+  <rect class="box-alt" x="565" y="125" width="160" height="70"/>
+  <text x="585" y="157" class="title">OpenRouter</text>
+  <text x="575" y="179" class="sub">embed + chat JSON</text>
+
+  <path class="arrow" d="M730 160 H765"/>
+
+  <rect class="box" x="770" y="70" width="150" height="90"/>
+  <text x="788" y="108" class="title">Контроль</text>
+  <text x="782" y="130" class="sub">sources / review</text>
+
+  <path class="arrow" d="M925 115 H960"/>
+
+  <rect class="box-alt" x="965" y="70" width="115" height="90"/>
+  <text x="990" y="108" class="title">Аудит</text>
+  <text x="978" y="130" class="sub">audit_runs</text>
+
+  <text x="28" y="230" class="sub">Поток: вопрос → retrieval (векторы) → ответ только по фрагментам → цитаты или needs_review=true → запись в qa_runs и audit_runs</text>
+  <text x="28" y="255" class="sub">ИИ-операция POST /ai/answer_with_sources: {answer, sources[{quote}], confidence, needs_review}, temperature=0.1</text>
+</svg>
